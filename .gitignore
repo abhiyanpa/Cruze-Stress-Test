@@ -1,0 +1,21 @@
+# Compiled Java class files
+*.class
+
+# Packaged Java files
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# C/C++ Compiled binaries
+*.o
+*.out
+*.exe
+cruze-flood
+
+# IDE specific files
+.idea/
+*.iml
+.vscode/
