@@ -1,21 +1,17 @@
-# Compiled Java class files
-*.class
-
-# Packaged Java files
-*.jar
-*.war
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# C/C++ Compiled binaries
+# Binaries
+cruze_flood
+cruze_stress
 *.o
-*.out
-*.exe
-cruze-flood
+*.so
+*.a
 
-# IDE specific files
-.idea/
-*.iml
-.vscode/
+# Java
+*.class
+*.jar
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
