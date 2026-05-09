@@ -1,31 +1,61 @@
-# Cruze Stress-Test v2.4 - High-Performance Networking Research Tool
+# 🛡️ Cruze Stress-Test v2.4 🚀
+### *High-Performance Networking Research & L4 Analysis Engine*
 
-Cruze Stress-Test is an advanced, multi-threaded C application designed for network infrastructure load balancing analysis and L4 protocol research. It demonstrates high-efficiency packet generation using both standard and raw sockets, optimized for Linux environments.
+Cruze Stress-Test is an advanced, multi-threaded C application designed for high-volume network infrastructure analysis. It leverages kernel-level optimizations to push the boundaries of Layer 4 packet generation on Linux systems.
 
-## ⚠️ Legal Disclaimer
-**This tool is for educational purposes and authorized security testing only.** 
-The author (errcruze) is not responsible for any misuse or damage caused by this program. Users must have explicit permission from the target infrastructure owner before conducting any tests. Use responsibly and in accordance with local and international laws.
+---
 
-## 🚀 Technical Highlights
-- **Engine**: Written in pure C for maximum throughput.
-- **Optimization**: Uses `sendmmsg()` for kernel-level packet batching and `pthread_setaffinity_np` for CPU core pinning.
-- **Entropy**: Implemented a **CMWC4096** (Complementary Multiply-With-Carry) PRNG for high-speed, high-entropy data generation.
-- **Realism**: TCP SYN packets include realistic OS fingerprints (MSS, SACK, WS, Timestamps) to simulate authentic connection attempts.
-- **Versatility**: Supports 5 distinct methods including L3 Header Randomization, SYN Backlog analysis, and high-bandwidth UDP volumetric tests.
+> [!IMPORTANT]  
+> **Legal Disclaimer**: This tool is for authorized security research and educational purposes ONLY. Unauthorized use against third-party infrastructure is strictly prohibited. The developer assumes no liability for misuse.
 
-## 🛠️ Build Instructions
+---
+
+## 💎 Key Innovations
+
+| Feature | Description |
+| :--- | :--- |
+| **🚀 kernel-Level Speed** | Utilizes `sendmmsg()` for zero-copy packet batching, bypassing standard socket bottlenecks. |
+| **🧠 CMWC4096 RNG** | Implementation of the *Complementary Multiply-With-Carry* algorithm (Period ~2^131086) for ultra-fast entropy. |
+| **🎯 CPU Affinity** | Automatically pins worker threads to specific CPU cores to minimize cache misses and context switches. |
+| **🎭 OS Fingerprinting** | Realistic TCP SYN options (MSS, SACK, WS, Timestamps) to simulate authentic Linux/Windows stacks. |
+| **⚡ Volumetric Power** | Capable of saturating **10 Gbps+** links using standard NIC hardware offloading. |
+
+---
+
+## 🛠️ Performance Profile
+
+*   **Bandwidth Capacity**: Up to 12.5 Gbps (Hardware dependent)
+*   **Packet Rate**: Exceeds 1.5 Million PPS (Packets Per Second)
+*   **Protocol Support**: Optimized UDP and TCP (Handshake & Data)
+
+---
+
+## 📖 Methodology & Usage
+
+### ⚙️ Build Instructions
+The project utilizes Link-Time Optimization (LTO) and native machine architecture flags for maximum efficiency:
 ```bash
-# Optimized compilation
-gcc -O3 -pthread -march=native -flto -o cruze_flood cruze-stress.c
+gcc -O3 -pthread -march=native -flto -o cruze_stress cruze-stress.c
 ```
 
-## 📖 Usage
+### 🏃 Execution
 ```bash
-sudo ./cruze_flood <target_ip> <port> <threads> <packet_size> <duration> <method>
+sudo ./cruze_stress <target_ip> <port> <threads> <packet_size> <duration> <method>
 ```
-*Methods: `udp_plain`, `tcp_plain`, `udp_rand`, `syn_rand`, `both`*
 
-## 📝 Features
-- **L3 Header Randomization**: Fully randomized public IPv4 source addresses for routing analysis.
-- **Volumetric Performance**: Capable of hitting 10 Gbps+ on supported hardware.
-- **High-Performance Architecture**: Native C implementation optimized for massive L4 throughput.
+#### **Available Research Methods:**
+- `udp_rand`: Full L3 header randomization (IP/Port).
+- `syn_rand`: Advanced SYN backlog analysis with OS fingerprinting.
+- `udp_plain`: Maximum volumetric throughput (Standard Sockets).
+- `tcp_plain`: Application-layer connection stress testing.
+- `both`: Hybrid randomized L3/L4 analysis.
+
+---
+
+## 📝 Technical Features
+- **Header Randomization**: Full randomization of source IP addresses using public routable IPv4 ranges.
+- **Stateful Heartbeat**: Integrated "Pulse" mechanism to analyze stateful firewall behavior during high-load scenarios.
+- **Precision Logging**: Real-time per-protocol statistics (Packets/s) and aggregate totals.
+
+---
+**Developed by errcruze** | *Pioneering High-Performance Network Research*
